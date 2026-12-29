@@ -1,0 +1,13 @@
+Lobe Icons • @lobehub/icons-static-svg 1.107.0
+Copyright (c) 2023 LobeHub. Distributed under the MIT License. See LICENSE.txt.
+Brand names and logos belong to their respective owners and identify model providers only.
+
+Source package https://registry.npmjs.org/@lobehub/icons-static-svg/-/icons-static-svg-1.107.0.tgz
+License https://github.com/lobehub/lobe-icons/blob/979a584b5e04a0354532c3ec296092ce57d9a9c9/LICENSE
+The artwork and colors are unchanged. Inline CSS and title metadata were removed, dimensions set to 24, and empty XML tags collapsed.
+
+qwen.svg  https://github.com/lobehub/lobe-icons/blob/979a584b5e04a0354532c3ec296092ce57d9a9c9/packages/static-svg/icons/qwen-color.svg
+microsoft.svg  https://github.com/lobehub/lobe-icons/blob/979a584b5e04a0354532c3ec296092ce57d9a9c9/packages/static-svg/icons/microsoft-color.svg
+mistral.svg  https://github.com/lobehub/lobe-icons/blob/979a584b5e04a0354532c3ec296092ce57d9a9c9/packages/static-svg/icons/mistral-color.svg
+meta.svg  https://github.com/lobehub/lobe-icons/blob/979a584b5e04a0354532c3ec296092ce57d9a9c9/packages/static-svg/icons/meta-color.svg
+deepseek.svg  https://github.com/lobehub/lobe-icons/blob/979a584b5e04a0354532c3ec296092ce57d9a9c9/packages/static-svg/icons/deepseek-color.svg

@@ -1,0 +1,186 @@
+[
+  {
+    "n": "Qwen3 0.6B",
+    "p": 0.596,
+    "l": 28,
+    "h": 8,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen3-0.6B",
+    "desc": "Small text model for lightweight experiments"
+  },
+  {
+    "n": "Llama 3.2 1B Instruct",
+    "p": 1.236,
+    "l": 16,
+    "h": 8,
+    "d": 64,
+    "c": 131072,
+    "repo": "meta-llama/Llama-3.2-1B-Instruct",
+    "desc": "Lightweight multilingual chat and summarization",
+    "config": "https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py#L595-L606"
+  },
+  {
+    "n": "Qwen3 1.7B",
+    "p": 1.721,
+    "l": 28,
+    "h": 8,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen3-1.7B",
+    "desc": "Compact general text model"
+  },
+  {
+    "n": "Llama 3.2 3B Instruct",
+    "p": 3.213,
+    "l": 28,
+    "h": 8,
+    "d": 128,
+    "c": 131072,
+    "repo": "meta-llama/Llama-3.2-3B-Instruct",
+    "desc": "Compact multilingual instruction following",
+    "config": "https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py#L609-L620"
+  },
+  {
+    "n": "Phi-4 Mini Instruct",
+    "p": 3.836,
+    "l": 32,
+    "h": 8,
+    "d": 128,
+    "c": 131072,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "desc": "Compact instruction-tuned text model"
+  },
+  {
+    "n": "Qwen3 4B",
+    "p": 4.022,
+    "l": 36,
+    "h": 8,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen3-4B",
+    "desc": "General instruction and reasoning"
+  },
+  {
+    "n": "Mistral 7B Instruct v0.3",
+    "p": 7.248,
+    "l": 32,
+    "h": 8,
+    "d": 128,
+    "c": 32768,
+    "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+    "desc": "Instruction-tuned text model"
+  },
+  {
+    "n": "DeepSeek R1 Distill Qwen 7B",
+    "p": 7.616,
+    "l": 28,
+    "h": 4,
+    "d": 128,
+    "c": 131072,
+    "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "desc": "Distilled reasoning model"
+  },
+  {
+    "n": "Qwen2.5 Coder 7B Instruct",
+    "p": 7.616,
+    "l": 28,
+    "h": 4,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "desc": "Code generation and debugging"
+  },
+  {
+    "n": "Llama 3.1 8B Instruct",
+    "p": 8.03,
+    "l": 32,
+    "h": 8,
+    "d": 128,
+    "c": 131072,
+    "repo": "meta-llama/Llama-3.1-8B-Instruct",
+    "desc": "General-purpose multilingual chat",
+    "config": "https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py#L500-L515"
+  },
+  {
+    "n": "Qwen3 8B",
+    "p": 8.191,
+    "l": 36,
+    "h": 8,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen3-8B",
+    "desc": "General text and reasoning"
+  },
+  {
+    "n": "Phi-4",
+    "p": 14.66,
+    "l": 40,
+    "h": 10,
+    "d": 128,
+    "c": 16384,
+    "repo": "microsoft/phi-4",
+    "desc": "Text reasoning model"
+  },
+  {
+    "n": "Qwen3 14B",
+    "p": 14.768,
+    "l": 40,
+    "h": 8,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen3-14B",
+    "desc": "General text and reasoning"
+  },
+  {
+    "n": "Qwen2.5 Coder 14B Instruct",
+    "p": 14.77,
+    "l": 48,
+    "h": 8,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "desc": "Code generation and debugging"
+  },
+  {
+    "n": "DeepSeek R1 Distill Qwen 14B",
+    "p": 14.77,
+    "l": 48,
+    "h": 8,
+    "d": 128,
+    "c": 131072,
+    "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "desc": "Distilled reasoning model"
+  },
+  {
+    "n": "Qwen3 30B-A3B",
+    "p": 30.532,
+    "l": 48,
+    "h": 4,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen3-30B-A3B",
+    "desc": "Mixture of experts with 3.3B active parameters"
+  },
+  {
+    "n": "Qwen3 32B",
+    "p": 32.762,
+    "l": 64,
+    "h": 8,
+    "d": 128,
+    "c": 32768,
+    "repo": "Qwen/Qwen3-32B",
+    "desc": "Larger dense general text and reasoning"
+  },
+  {
+    "n": "Llama 3.3 70B Instruct",
+    "p": 70.554,
+    "l": 80,
+    "h": 8,
+    "d": 128,
+    "c": 131072,
+    "repo": "meta-llama/Llama-3.3-70B-Instruct",
+    "config": "https://github.com/meta-llama/llama-models/blob/main/models/sku_list.py#L751-L770",
+    "desc": "Large instruction-tuned text model under the Meta Llama license"
+  }
+]

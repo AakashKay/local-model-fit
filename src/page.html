@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#051016">
+<title>Local Model Fit – Local LLM Memory Calculator</title>
+<meta name="description" content="Find local language models that fit your RAM and VRAM. Compare memory needs, tune inference settings and plan hardware upgrades in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23051016'/%3E%3Cpath d='m5 11 11-5 11 5-11 5ZM5 16l11 5 11-5M5 21l11 5 11-5' stroke='%2351e9ad' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><!--SYMBOLS--></svg>
+<a class="skip" href="#planner">Skip to calculator</a>
+<header>
+ <div class="topline"><div class="wrap top">
+  <div class="brand">{i:logo}Local Model Fit</div>
+  <nav aria-label="Resources">
+   <button id="help" class="guide">{i:book}How it works</button>
+   <button id="theme" class="square" aria-label="Use dark theme" title="Use dark theme">{i:moon}</button>
+  </nav>
+ </div></div>
+ <div class="wrap hero">
+  <img class="processor" width="1983" height="793" alt="" fetchpriority="high" src="data:image/webp;base64,PROCESSOR_DATA">
+  <div class="intro">
+   <h1>Which <em>LLMs</em> <span>can you run?</span></h1>
+   <p>Find models that fit your hardware or plan an upgrade for a specific model.</p>
+   <div class="modes" role="group" aria-label="Planner mode">
+    <button id="systemMode" aria-pressed="true">{i:grid}Find models</button>
+    <button id="modelMode" aria-pressed="false">{i:chip}Plan hardware</button>
+   </div>
+  </div>
+ </div>
+</header>
+<noscript>This planner needs JavaScript for local calculations.</noscript>
+<main class="wrap workspace" id="planner">
+ <aside aria-label="Configuration">
+  <button id="edit" class="panel" aria-expanded="false" aria-controls="form">
+   {i:sliders}<span><b id="mobileTitle">Your hardware</b><span id="mobileSub"></span></span><span class="editLabel">Edit</span>{i:down}
+  </button>
+  <form id="form" class="panel" novalidate>
+   <section class="pad">
+    <div class="heading"><h2 id="settingsTitle">{i:chip}Your hardware</h2>
+     <button id="reset" type="button" class="quiet">{i:reset}Reset</button>
+    </div>
+    <div id="hardwareFields">
+     <div class="field">
+      <div class="pair"><label for="preset">Quick preset</label><button class="link" type="button" id="findSpecs">{i:help}Find my specs</button></div>
+      <div class="decor">{i:monitor}<select id="preset">
+       <option value="cpu">Laptop · 8 GiB RAM</option>
+       <option value="gpu8" selected>Desktop · 8 GiB GPU</option>
+       <option value="gpu12">Desktop · 12 GiB GPU</option>
+       <option value="gpu16">Workstation · 16 GiB GPU</option>
+       <option value="gpu24">Workstation · 24 GiB GPU</option>
+       <option value="unified">Unified · 32 GiB memory</option>
+       <option value="custom">Custom hardware</option>
+      </select></div>
+     </div>
+     <fieldset class="field"><legend>Memory type</legend>
+      <div class="architectures">
+       <label><input type="radio" name="hardware" value="dedicated" checked><span>{i:gpu}Dedicated</span></label>
+       <label><input type="radio" name="hardware" value="unified"><span>{i:layers}Unified</span></label>
+       <label><input type="radio" name="hardware" value="cpu"><span>{i:chip}CPU only</span></label>
+      </div>
+     </fieldset>
+     <div class="twin">
+      <div class="field"><label for="ram" id="ramLabel">System RAM</label>
+       <div class="stepper"><button aria-label="Decrease RAM" type="button" data-step="-1">{i:minus}</button><div><input id="ram" type="number" inputmode="numeric" required min="1" max="2048" value="16" aria-label="Installed RAM in GiB"><span>GiB</span></div><button aria-label="Increase RAM" type="button" data-step="1">{i:plus}</button></div>
+      </div>
+      <div class="field" id="vramField"><label for="vram">GPU VRAM</label>
+       <div class="stepper"><button aria-label="Decrease VRAM" type="button" data-step="-1">{i:minus}</button><div><input id="vram" type="number" inputmode="numeric" required min="0" max="1024" value="8" aria-label="Installed VRAM in GiB"><span>GiB</span></div><button aria-label="Increase VRAM" type="button" data-step="1">{i:plus}</button></div>
+      </div>
+     </div>
+     <details id="reserves"><summary>Reserves &amp; storage {i:down}</summary>
+      <div class="twin">
+       <div class="field"><label for="osreserve">OS &amp; apps (GiB)</label><input id="osreserve" type="number" inputmode="decimal" required min="0" max="2048" step="any" value="4"></div>
+       <div class="field" id="gpureserveField"><label for="gpureserve">GPU reserve (GiB)</label><input id="gpureserve" type="number" inputmode="decimal" required min="0" max="1024" step="any" value="1"></div>
+      </div>
+      <p class="hint">Set aside memory already in use. The planner subtracts these amounts from installed memory.</p>
+      <div class="field"><label for="disk">Free storage (GB) <span>Optional</span></label><input id="disk" type="number" inputmode="decimal" min="0" max="100000" step="any" placeholder="Skip storage check"></div>
+     </details>
+    </div>
+    <div id="modelFields" hidden>
+     <div class="field"><label for="model">Choose a model</label><select id="model"></select></div>
+     <div id="customFields" hidden>
+      <div class="field"><label for="customParams">Parameters (billions)</label><input id="customParams" type="number" inputmode="decimal" required min=".01" step="any" max="1000" value="7"></div>
+      <div class="twin">
+       <div class="field"><label for="customLayers">Layers</label><input type="number" id="customLayers" required min="1" max="512" value="32"></div>
+       <div class="field"><label for="customHeads">KV heads</label><input type="number" id="customHeads" required min="1" max="256" value="8"></div>
+       <div class="field"><label for="customDim">Head size</label><input type="number" id="customDim" required min="1" max="2048" value="128"></div>
+       <div class="field"><label for="customContext">Token limit</label><input type="number" id="customContext" required min="1" max="10000000" value="32768"></div>
+      </div>
+      <p class="hint">Use a standard full-attention transformer. Hybrid or compressed caches need a different calculation.</p>
+     </div>
+     <div class="field"><label for="actualFile">Model file size (GB) <span>Optional</span></label><input id="actualFile" type="number" inputmode="decimal" step="any" min=".001" max="100000" placeholder="Estimate from precision"></div>
+     <p class="hint">Enter the combined size of all weight files to override the precision estimate.</p>
+    </div>
+   </section>
+   <section class="pad">
+    <h2>{i:sliders}Inference settings</h2>
+    <div class="field"><label for="quant">Weight precision</label><select id="quant">
+     <option value="q4">Q4_K_M · 4-bit mixed</option><option value="q5">Q5_K_M · 5-bit mixed</option><option value="q6">Q6_K · 6-bit mixed</option><option value="q8">Q8_0 · 8-bit</option><option value="fp16">FP16 / BF16 · 16-bit</option>
+    </select></div>
+    <div class="field"><label for="context">Context window</label><select id="context">
+     <option value="2048">2,048 tokens</option><option value="4096" selected>4,096 tokens</option><option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option><option value="32768">32,768 tokens</option><option value="65536">65,536 tokens</option><option value="131072">131,072 tokens</option>
+    </select></div>
+    <details id="advanced"><summary>Advanced settings {i:down}</summary>
+     <div class="twin">
+      <div class="field"><label for="kv">KV cache</label><select id="kv"><option value="2">FP16</option><option value="1.07">Q8</option><option value=".6">Q4</option></select></div>
+      <div class="field"><label for="parallel">Sessions</label><input id="parallel" type="number" inputmode="numeric" required min="1" max="16" value="1"></div>
+     </div>
+     <div class="field"><label for="margin">Planning headroom</label><select id="margin"><option value=".10">10%</option><option value=".15" selected>15% · Standard</option><option value=".25">25% · Conservative</option></select></div>
+     <p class="hint">Each session adds its own cache. Check your runtime for Q8 and Q4 cache support.</p>
+    </details>
+   </section>
+   <button type="button" id="done" class="solid">View results</button>
+  </form>
+  <div class="local">{i:shield}Calculated locally in your browser</div>
+ </aside>
+ <div id="results">
+  <div class="sr" role="status" id="announce"></div>
+  <div class="panel validation" role="alert" id="validation" hidden></div>
+  <section id="systemResults" aria-labelledby="tableTitle">
+   <div class="panel metrics" id="sysSummary"></div>
+   <div class="panel catalog">
+    <div class="toolbar">
+     <h2 id="tableTitle">Model compatibility</h2>
+     <div class="tools">
+      <div class="decor">{i:search}<input type="search" id="search" placeholder="Search models" aria-label="Search models"></div>
+      <div class="decor">{i:filter}<select id="filter" aria-label="Filter compatibility"><option value="all">All results</option><option value="pass">All fits</option><option value="good">Best fits</option><option value="tight">Tight fits</option><option value="fallback">Fallback</option><option value="no">No fit</option></select></div>
+      <button id="compare" title="Compare models" class="outline">{i:compare}<span>Compare</span></button>
+     </div>
+    </div>
+    <table id="list">
+     <thead><tr>
+      <th scope="col"><button data-sort="name">Model {i:sort}</button></th>
+      <th scope="col"><button data-sort="context">Max context {i:sort}</button></th>
+      <th scope="col"><button data-sort="memory">Memory needed {i:sort}</button></th>
+      <th scope="col"><button data-sort="fit">Compatibility {i:sort}</button></th>
+      <th scope="col" class="last"><span class="sr">Details</span></th>
+     </tr></thead>
+     <tbody id="rows"></tbody>
+    </table>
+    <div id="noResults" hidden></div>
+    <div class="tableNote"><span id="count"></span><button class="link" id="method">{i:info}Reading the estimates</button></div>
+   </div>
+  </section>
+  <section id="modelResults" hidden aria-label="Model requirements"></section>
+ </div>
+</main>
+<footer class="wrap"><div>{i:logo}Local Model Fit</div><button class="quiet" id="privacy">Privacy &amp; sources</button></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="dialogTop"><h2 id="dialogTitle"></h2><button aria-label="Close" id="close" class="square">{i:x}</button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<script>/*JS*/</script>
+<!--LICENSES-->
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "local-model-fit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline memory calculator for local language models",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs && node calculator-tests.cjs && node test-dom.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "28.1.0"
+  }
+}
